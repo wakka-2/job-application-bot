@@ -1,0 +1,57 @@
+{
+  "personal": {
+    "name": "Your Name",
+    "title": "Senior Frontend Developer",
+    "email": "you@example.com",
+    "phone": "+49 123 456789",
+    "location": "Berlin, Germany",
+    "linkedin": "https://linkedin.com/in/yourprofile",
+    "github": "https://github.com/yourusername",
+    "summary": "Senior frontend developer with 6+ years building high-performance React applications. Experienced in TypeScript, Next.js, and cross-functional product collaboration in fast-paced startup environments."
+  },
+  "experience": [
+    {
+      "company": "Example GmbH",
+      "role": "Senior Frontend Developer",
+      "period": "2022-03 – present",
+      "location": "Berlin, Germany (hybrid)",
+      "bullets": [
+        "Led migration of monolithic React app to micro-frontend architecture, reducing build times by 40%",
+        "Implemented design system used by 5 product teams, cutting UI implementation time by 30%",
+        "Mentored 3 junior developers through code review and pair programming sessions",
+        "Collaborated with product and backend teams to deliver 12 major feature releases"
+      ],
+      "tags": ["React", "TypeScript", "Next.js", "TailwindCSS", "GraphQL"]
+    },
+    {
+      "company": "Another Startup AG",
+      "role": "Frontend Developer",
+      "period": "2019-06 – 2022-02",
+      "location": "Hamburg, Germany",
+      "bullets": [
+        "Built real-time dashboard processing 50k events/minute using WebSockets and React",
+        "Improved Core Web Vitals scores from poor to good across all key pages",
+        "Integrated third-party payment and analytics SDKs"
+      ],
+      "tags": ["React", "JavaScript", "Redux", "REST APIs"]
+    }
+  ],
+  "skills": {
+    "primary": ["React", "TypeScript", "Next.js", "JavaScript", "HTML", "CSS"],
+    "secondary": ["Node.js", "GraphQL", "REST APIs", "PostgreSQL", "Docker"],
+    "tools": ["Git", "Vite", "Webpack", "Jest", "Playwright", "Figma", "Jira"]
+  },
+  "education": [
+    {
+      "institution": "Technische Universität Berlin",
+      "degree": "B.Sc.",
+      "field": "Computer Science",
+      "year": 2019
+    }
+  ],
+  "languages": [
+    { "language": "English", "level": "C1" },
+    { "language": "German", "level": "B2" }
+  ],
+  "certifications": []
+}
