@@ -21,5 +21,7 @@ module.exports = {
       error_file: './logs/dashboard-error.log',
       out_file: './logs/dashboard-out.log',
     },
+    // local-agent runs on YOUR PC, not the VPS — start manually:
+    // pnpm --filter @job-bot/local-agent start
   ],
 };

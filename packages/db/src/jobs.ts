@@ -76,18 +76,33 @@ export function createJobRepository(db: Database.Database) {
     // Bulk insert for scraper runs — wrapped in transaction for performance
     bulkUpsert(jobs: ScrapedJob[]): number {
       let inserted = 0;
-      const txn = db.transaction(() => {
-        for (const job of jobs) {
-          const before = db
-            .prepare<[string, string], { id: string }>('SELECT id FROM jobs WHERE platform = ? AND url = ?')
-            .get(job.platform, job.url);
-          if (!before) {
-            this.upsert(job);
+      const checkExists = db.prepare<[string, string], { id: string }>(
+        'SELECT id FROM jobs WHERE platform = ? AND url = ?',
+      );
+      // Capture insert statement in closure — avoids `this` context loss inside transaction
+      const txn = db.transaction((batch: ScrapedJob[]) => {
+        for (const job of batch) {
+          const exists = checkExists.get(job.platform, job.url);
+          if (!exists) {
+            const id = uuid();
+            insert.run(
+              id,
+              job.platform,
+              job.platform_id,
+              job.title,
+              job.company,
+              job.location,
+              job.remote,
+              job.description,
+              job.url,
+              job.apply_method,
+              job.posted_at,
+            );
             inserted++;
           }
         }
       });
-      txn();
+      txn(jobs);
       return inserted;
     },
   };

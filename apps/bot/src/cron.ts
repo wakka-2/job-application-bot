@@ -4,6 +4,8 @@ import { scrapeArbeitsagentur, fetchArbeitsagenturDescription } from './scrapers
 import { scrapeIndeed } from './scrapers/indeed.js';
 import { scrapeStepstone } from './scrapers/stepstone.js';
 import { processPendingJobs } from './pipeline.js';
+import { runApprovedJobs } from './apply.js';
+import type { EmailConfig } from './apply.js';
 import type { Repositories } from '@job-bot/db';
 import type { TelegramService } from './telegram.js';
 import type { CV } from '@job-bot/cv-engine';
@@ -17,6 +19,7 @@ export interface CronConfig {
   apiKey: string;
   pdfOutputDir: string;
   linkedInProfileDir: string;
+  emailConfig: EmailConfig;
   searchKeywords: string[];
   searchLocation: string;
 }
@@ -46,7 +49,8 @@ export function startCronJobs(cfg: CronConfig): void {
 
 async function runDailyScrape(cfg: CronConfig): Promise<void> {
   logger.info('Daily scrape starting');
-  const { repos, telegram, masterCv, apiKey, pdfOutputDir, searchKeywords, searchLocation } = cfg;
+  const { repos, telegram, masterCv, apiKey, pdfOutputDir, searchKeywords, searchLocation, emailConfig } = cfg;
+  void emailConfig; // used in runApprovedJobs at end of function
 
   let totalNew = 0;
 
@@ -91,10 +95,13 @@ async function runDailyScrape(cfg: CronConfig): Promise<void> {
 
   logger.info('Daily scrape complete', { totalNew });
 
-  // Immediately trigger CV tailoring pipeline for all new jobs
+  // Tailor CVs for all new jobs
   if (totalNew > 0) {
     await processPendingJobs(repos, telegram, masterCv, apiKey, pdfOutputDir);
   }
+
+  // Apply to any jobs already approved (e.g., user approved via Telegram before scrape finished)
+  await runApprovedJobs(repos, telegram, cfg.emailConfig);
 }
 
 async function runStaleCleanup(repos: Repositories): Promise<void> {
